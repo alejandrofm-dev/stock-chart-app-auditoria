@@ -1,0 +1,45 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+build
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Aider
+.aider*
+
+# Cache
+.cache
+.eslintcache
+
+# Docker
+.dockerignore
+
+# Docs (keep README.md)
+*.md
+!README.md
+!ENTREGA_AUDITORIA.md

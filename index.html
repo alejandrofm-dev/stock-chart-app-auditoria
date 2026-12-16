@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Chart - Gráficos de Acciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" integrity="sha384-I1uy79aqlxeg57ZC2XVv0gGTO7KEZQ9TfoBBXx7FxPlGObwTl17OcOJUDi4LQ6V9" crossorigin="anonymous">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">📈</div>
+          <span>StockChart</span>
+        </div>
+        <div class="controls">
+          <div id="stockSelector"></div>
+          <div class="date-range" id="toolbar"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="stock-info-bar" id="stockInfoBar" style="display: none;">
+        <div class="info-item">
+          <span class="info-label">Empresa</span>
+          <span class="info-value" id="companyName">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Símbolo</span>
+          <span class="info-value" id="companySymbol">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Precio</span>
+          <span class="info-value large" id="currentPrice">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Cambio</span>
+          <span class="info-value" id="priceChange">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Moneda</span>
+          <span class="info-value" id="currency">USD</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Puntos de datos</span>
+          <span class="info-value" id="dataPoints">—</span>
+        </div>
+      </div>
+
+      <div class="stats-panel" id="statsPanel" style="display: none;"></div>
+
+      <div class="chart-wrapper">
+        <div id="chart"></div>
+        <div class="loading-overlay hidden" id="loadingOverlay">
+          <div class="spinner"></div>
+          <span class="loading-text" id="loadingText">Cargando datos...</span>
+        </div>
+        <div class="error-state" id="errorState">
+          <div class="error-icon">⚠️</div>
+          <h2 id="errorTitle">Error</h2>
+          <p id="errorMessage">Ocurrió un error</p>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📊</div>
+          <h2>Selecciona una acción</h2>
+          <p>Busca un símbolo (ej: AAPL, TSLA, MSFT) y pulsa Cargar</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Datos proporcionados por <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> •
+      Construido con Node.js + Express + Vite
+    </footer>
+  </div>
+</body>
+</html>
